@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Administración - El Rincón Gourmet</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="admin-body">
+    <!-- Admin Sidebar -->
+    <aside class="admin-sidebar">
+        <div class="sidebar-header">
+            <h2><i class="fas fa-utensils"></i> EL RINCÓN GOURMET</h2>
+            <p>Panel de Administración</p>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="#dashboard" class="active" onclick="showSection('dashboard')">
+                <i class="fas fa-chart-dashboard"></i> Dashboard
+            </a>
+            <a href="#ventas" onclick="showSection('ventas')">
+                <i class="fas fa-receipt"></i> Ventas
+            </a>
+            <a href="#facturas" onclick="showSection('facturas')">
+                <i class="fas fa-file-invoice"></i> Facturas
+            </a>
+            <a href="#productos" onclick="showSection('productos')">
+                <i class="fas fa-hamburger"></i> Productos
+            </a>
+            <a href="#reportes" onclick="showSection('reportes')">
+                <i class="fas fa-chart-bar"></i> Reportes
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <a href="index.html" class="btn btn-outline btn-full">
+                <i class="fas fa-arrow-left"></i> Volver al sitio
+            </a>
+        </div>
+    </aside>
+
+    <!-- Admin Main Content -->
+    <main class="admin-main">
+        <!-- Header -->
+        <header class="admin-header">
+            <h1 id="pageTitle">Dashboard</h1>
+            <div class="admin-actions">
+                <button class="btn btn-primary" onclick="exportarExcel()">
+                    <i class="fas fa-file-excel"></i> Exportar a Excel
+                </button>
+                <button class="btn btn-secondary" onclick="exportarCSV()">
+                    <i class="fas fa-file-csv"></i> Exportar CSV
+                </button>
+            </div>
+        </header>
+
+        <!-- Dashboard Section -->
+        <section class="admin-section active" id="dashboardSection">
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon ventas">
+                        <i class="fas fa-dollar-sign"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Ventas Hoy</h3>
+                        <p class="stat-value" id="ventasHoy">$0.00</p>
+                        <span class="stat-change positive">
+                            <i class="fas fa-arrow-up"></i> +12.5%
+                        </span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon pedidos">
+                        <i class="fas fa-shopping-bag"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Pedidos Hoy</h3>
+                        <p class="stat-value" id="pedidosHoy">0</p>
+                        <span class="stat-change positive">
+                            <i class="fas fa-arrow-up"></i> +8.2%
+                        </span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon clientes">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Clientes Nuevos</h3>
+                        <p class="stat-value" id="clientesNuevos">0</p>
+                        <span class="stat-change positive">
+                            <i class="fas fa-arrow-up"></i> +5.3%
+                        </span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon productos">
+                        <i class="fas fa-hamburger"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Productos</h3>
+                        <p class="stat-value">12</p>
+                        <span class="stat-change neutral">
+                            <i class="fas fa-minus"></i> 0%
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Section -->
+            <div class="charts-grid">
+                <div class="chart-card">
+                    <h3>Ventas de la Semana</h3>
+                    <div class="chart-container">
+                        <canvas id="ventasChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-card">
+                    <h3>Productos Más Vendidos</h3>
+                    <div class="chart-container">
+                        <canvas id="productosChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Orders -->
+            <div class="table-card">
+                <div class="table-header">
+                    <h3>Pedidos Recientes</h3>
+                    <a href="#ventas" onclick="showSection('ventas')">Ver todos</a>
+                </div>
+                <div class="table-responsive">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Factura #</th>
+                                <th>Cliente</th>
+                                <th>Fecha</th>
+                                <th>Total</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="pedidosRecientes">
+                            <!-- Se llena dinámicamente -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ventas Section -->
+        <section class="admin-section" id="ventasSection">
+            <div class="table-card">
+                <div class="table-header">
+                    <h3>Todas las Ventas</h3>
+                    <div class="table-filters">
+                        <input type="date" id="fechaDesde" placeholder="Desde">
+                        <input type="date" id="fechaHasta" placeholder="Hasta">
+                        <button class="btn btn-secondary" onclick="filtrarVentas()">
+                            <i class="fas fa-filter"></i> Filtrar
+                        </button>
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table class="admin-table" id="tablaVentas">
+                        <thead>
+                            <tr>
+                                <th>Factura #</th>
+                                <th>Cliente</th>
+                                <th>Teléfono</th>
+                                <th>Fecha</th>
+                                <th>Tipo</th>
+                                <th>Subtotal</th>
+                                <th>ITBIS</th>
+                                <th>Total</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="todasVentas">
+                            <!-- Se llena dinámicamente -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Facturas Section -->
+        <section class="admin-section" id="facturasSection">
+            <div class="table-card">
+                <div class="table-header">
+                    <h3>Facturas Emitidas</h3>
+                    <div class="table-filters">
+                        <input type="text" id="buscarFactura" placeholder="Buscar factura...">
+                        <button class="btn btn-secondary" onclick="buscarFactura()">
+                            <i class="fas fa-search"></i> Buscar
+                        </button>
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>NCF</th>
+                                <th>Cliente</th>
+                                <th>Fecha</th>
+                                <th>Monto</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaFacturas">
+                            <!-- Se llena dinámicamente -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Productos Section -->
+        <section class="admin-section" id="productosSection">
+            <div class="table-card">
+                <div class="table-header">
+                    <h3>Gestión de Productos</h3>
+                    <button class="btn btn-primary" onclick="agregarProducto()">
+                        <i class="fas fa-plus"></i> Nuevo Producto
+                    </button>
+                </div>
+                <div class="table-responsive">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Imagen</th>
+                                <th>Nombre</th>
+                                <th>Categoría</th>
+                                <th>Precio</th>
+                                <th>Stock</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaProductos">
+                            <!-- Se llena dinámicamente -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reportes Section -->
+        <section class="admin-section" id="reportesSection">
+            <div class="reportes-grid">
+                <div class="reporte-card">
+                    <h3><i class="fas fa-calendar-day"></i> Reporte Diario</h3>
+                    <p>Resumen de ventas del día actual</p>
+                    <button class="btn btn-primary" onclick="generarReporte('diario')">
+                        <i class="fas fa-download"></i> Generar
+                    </button>
+                </div>
+                <div class="reporte-card">
+                    <h3><i class="fas fa-calendar-week"></i> Reporte Semanal</h3>
+                    <p>Resumen de ventas de la semana</p>
+                    <button class="btn btn-primary" onclick="generarReporte('semanal')">
+                        <i class="fas fa-download"></i> Generar
+                    </button>
+                </div>
+                <div class="reporte-card">
+                    <h3><i class="fas fa-calendar-alt"></i> Reporte Mensual</h3>
+                    <p>Resumen de ventas del mes</p>
+                    <button class="btn btn-primary" onclick="generarReporte('mensual')">
+                        <i class="fas fa-download"></i> Generar
+                    </button>
+                </div>
+                <div class="reporte-card">
+                    <h3><i class="fas fa-chart-pie"></i> Reporte Personalizado</h3>
+                    <p>Genera un reporte con fechas específicas</p>
+                    <button class="btn btn-primary" onclick="generarReporte('personalizado')">
+                        <i class="fas fa-cog"></i> Configurar
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal de Factura -->
+    <div class="modal" id="modalFactura">
+        <div class="modal-overlay" onclick="cerrarModalFactura()"></div>
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h2><i class="fas fa-file-invoice"></i> Factura</h2>
+                <button class="modal-close" onclick="cerrarModalFactura()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="factura-preview" id="facturaPreview">
+                    <!-- Contenido de la factura -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" onclick="imprimirFactura()">
+                    <i class="fas fa-print"></i> Imprimir
+                </button>
+                <button class="btn btn-secondary" onclick="descargarFacturaPDF()">
+                    <i class="fas fa-download"></i> Descargar PDF
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

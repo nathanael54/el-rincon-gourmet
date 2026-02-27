@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrito de Compras - El Rincón Gourmet</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <h1>EL RINCÓN GOURMET</h1>
+            </div>
+            <nav class="nav">
+                <a href="index.html">Inicio</a>
+                <a href="index.html#menu">Menú</a>
+                <a href="nosotros.html">Nosotros</a>
+                <a href="contacto.html">Contacto</a>
+            </nav>
+            <div class="header-actions">
+                <a href="carrito.html" class="cart-btn active">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </a>
+                <a href="pedidos.html" class="btn-pedidos-ya">
+                    <i class="fas fa-motorcycle"></i>
+                    Pedidos Ya
+                </a>
+            </div>
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header page-header-small">
+        <div class="page-header-overlay"></div>
+        <div class="page-header-content">
+            <h1>Carrito de Compras</h1>
+            <p>Revisa tu pedido antes de proceder al pago</p>
+        </div>
+    </section>
+
+    <!-- Carrito Section -->
+    <section class="carrito-section">
+        <div class="container">
+            <div class="carrito-container" id="carritoContainer">
+                <!-- Carrito vacío (se muestra cuando no hay items) -->
+                <div class="carrito-vacio" id="carritoVacio">
+                    <div class="vacio-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <h2>Tu carrito está vacío</h2>
+                    <p>Agrega algunos deliciosos platos de nuestro menú</p>
+                    <a href="index.html#menu" class="btn btn-primary">
+                        <i class="fas fa-utensils"></i> Ver Menú
+                    </a>
+                </div>
+
+                <!-- Carrito con items -->
+                <div class="carrito-content" id="carritoContent" style="display: none;">
+                    <div class="carrito-grid">
+                        <!-- Lista de items -->
+                        <div class="carrito-items">
+                            <h2>Tu Pedido</h2>
+                            <div class="items-list" id="itemsList">
+                                <!-- Los items se generan dinámicamente -->
+                            </div>
+                        </div>
+
+                        <!-- Resumen del pedido -->
+                        <div class="carrito-resumen">
+                            <h2>Resumen del Pedido</h2>
+                            
+                            <div class="resumen-detalle">
+                                <div class="resumen-line">
+                                    <span>Subtotal:</span>
+                                    <span id="subtotal">$0.00</span>
+                                </div>
+                                <div class="resumen-line">
+                                    <span>ITBIS (18%):</span>
+                                    <span id="itbis">$0.00</span>
+                                </div>
+                                <div class="resumen-line propina-line">
+                                    <span>Propina:</span>
+                                    <div class="propina-options">
+                                        <button class="propina-btn" data-propina="0">0%</button>
+                                        <button class="propina-btn active" data-propina="10">10%</button>
+                                        <button class="propina-btn" data-propina="15">15%</button>
+                                        <button class="propina-btn" data-propina="20">20%</button>
+                                    </div>
+                                    <span id="propina">$0.00</span>
+                                </div>
+                                <div class="resumen-line total-line">
+                                    <span>Total:</span>
+                                    <span id="total">$0.00</span>
+                                </div>
+                            </div>
+
+                            <div class="resumen-actions">
+                                <button class="btn btn-primary btn-full" onclick="procederPago()">
+                                    <i class="fas fa-credit-card"></i> Proceder al Pago
+                                </button>
+                                <a href="index.html#menu" class="btn btn-outline btn-full">
+                                    <i class="fas fa-plus"></i> Agregar más items
+                                </a>
+                                <button class="btn btn-text btn-full" onclick="vaciarCarrito()">
+                                    <i class="fas fa-trash"></i> Vaciar carrito
+                                </button>
+                            </div>
+
+                            <div class="metodos-pago">
+                                <p>Aceptamos:</p>
+                                <div class="metodos-icons">
+                                    <i class="fab fa-cc-visa"></i>
+                                    <i class="fab fa-cc-mastercard"></i>
+                                    <i class="fab fa-cc-amex"></i>
+                                    <i class="fas fa-money-bill-wave"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal de Pago -->
+    <div class="modal" id="modalPago">
+        <div class="modal-overlay" onclick="cerrarModalPago()"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-credit-card"></i> Finalizar Compra</h2>
+                <button class="modal-close" onclick="cerrarModalPago()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="formPago">
+                    <div class="form-section">
+                        <h3>Información Personal</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="nombrePago">Nombre completo</label>
+                                <input type="text" id="nombrePago" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="telefonoPago">Teléfono</label>
+                                <input type="tel" id="telefonoPago" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="emailPago">Correo electrónico</label>
+                            <input type="email" id="emailPago" required>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>Tipo de Pedido</h3>
+                        <div class="tipo-pedido">
+                            <label class="tipo-option">
+                                <input type="radio" name="tipoPedido" value="mesa" checked>
+                                <span class="tipo-card">
+                                    <i class="fas fa-utensils"></i>
+                                    <span>En el restaurante</span>
+                                </span>
+                            </label>
+                            <label class="tipo-option">
+                                <input type="radio" name="tipoPedido" value="delivery">
+                                <span class="tipo-card">
+                                    <i class="fas fa-motorcycle"></i>
+                                    <span>Delivery</span>
+                                </span>
+                            </label>
+                            <label class="tipo-option">
+                                <input type="radio" name="tipoPedido" value="recoger">
+                                <span class="tipo-card">
+                                    <i class="fas fa-shopping-bag"></i>
+                                    <span>Para recoger</span>
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-section direccion-section" id="direccionSection" style="display: none;">
+                        <h3>Dirección de Entrega</h3>
+                        <div class="form-group">
+                            <label for="direccion">Dirección completa</label>
+                            <textarea id="direccion" rows="3" placeholder="Calle, número, sector, referencias..."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>Método de Pago</h3>
+                        <div class="metodo-pago">
+                            <label class="metodo-option">
+                                <input type="radio" name="metodoPago" value="efectivo" checked>
+                                <span class="metodo-card">
+                                    <i class="fas fa-money-bill-wave"></i>
+                                    <span>Efectivo</span>
+                                </span>
+                            </label>
+                            <label class="metodo-option">
+                                <input type="radio" name="metodoPago" value="tarjeta">
+                                <span class="metodo-card">
+                                    <i class="fas fa-credit-card"></i>
+                                    <span>Tarjeta</span>
+                                </span>
+                            </label>
+                            <label class="metodo-option">
+                                <input type="radio" name="metodoPago" value="transferencia">
+                                <span class="metodo-card">
+                                    <i class="fas fa-university"></i>
+                                    <span>Transferencia</span>
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-section tarjeta-section" id="tarjetaSection" style="display: none;">
+                        <h3>Datos de la Tarjeta</h3>
+                        <div class="form-group">
+                            <label for="numeroTarjeta">Número de tarjeta</label>
+                            <input type="text" id="numeroTarjeta" placeholder="0000 0000 0000 0000">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="vencimiento">Vencimiento</label>
+                                <input type="text" id="vencimiento" placeholder="MM/AA">
+                            </div>
+                            <div class="form-group">
+                                <label for="cvv">CVV</label>
+                                <input type="text" id="cvv" placeholder="123">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pago-resumen">
+                        <div class="pago-total">
+                            <span>Total a pagar:</span>
+                            <span id="pagoTotal">$0.00</span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-full btn-large">
+                        <i class="fas fa-check"></i> Confirmar Pedido
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Confirmación -->
+    <div class="modal modal-success" id="modalConfirmacion">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="success-content">
+                <div class="success-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h2>¡Pedido Confirmado!</h2>
+                <p>Tu pedido ha sido procesado exitosamente</p>
+                <div class="factura-info" id="facturaInfo">
+                    <!-- Info de factura -->
+                </div>
+                <div class="success-actions">
+                    <button class="btn btn-primary" onclick="descargarFactura()">
+                        <i class="fas fa-download"></i> Descargar Factura
+                    </button>
+                    <a href="index.html" class="btn btn-outline">
+                        <i class="fas fa-home"></i> Volver al inicio
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h3>EL RINCÓN GOURMET</h3>
+                    <p>Sabor que se disfruta en cada rincón</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Enlaces Rápidos</h4>
+                    <a href="index.html">Inicio</a>
+                    <a href="index.html#menu">Menú</a>
+                    <a href="nosotros.html">Nosotros</a>
+                    <a href="contacto.html">Contacto</a>
+                </div>
+                <div class="footer-contact">
+                    <h4>Contacto</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> Calle Principal #123, Villa Mella</p>
+                    <p><i class="fas fa-phone"></i> (809) 555-1234</p>
+                    <p><i class="fas fa-envelope"></i> info@elrincongourmet.com</p>
+                </div>
+                <div class="footer-hours">
+                    <h4>Horario</h4>
+                    <p>Lun - Jue: 11:00 AM - 10:00 PM</p>
+                    <p>Vie - Sáb: 11:00 AM - 11:00 PM</p>
+                    <p>Domingo: 12:00 PM - 9:00 PM</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 El Rincón Gourmet. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/carrito.js"></script>
+</body>
+</html>

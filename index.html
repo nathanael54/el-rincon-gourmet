@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Rincón Gourmet - Sabor que se disfruta en cada rincón</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <h1>EL RINCÓN GOURMET</h1>
+            </div>
+            <nav class="nav">
+                <a href="index.html" class="active">Inicio</a>
+                <a href="#menu">Menú</a>
+                <a href="nosotros.html">Nosotros</a>
+                <a href="contacto.html">Contacto</a>
+            </nav>
+            <div class="header-actions">
+                <a href="carrito.html" class="cart-btn">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </a>
+                <a href="pedidos.html" class="btn-pedidos-ya">
+                    <i class="fas fa-motorcycle"></i>
+                    Pedidos Ya
+                </a>
+            </div>
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-icon">
+                <i class="fas fa-utensils"></i>
+            </div>
+            <h1>EL RINCÓN GOURMET</h1>
+            <p class="hero-subtitle">Sabor que se disfruta en cada rincón</p>
+            <div class="hero-buttons">
+                <a href="#menu" class="btn btn-primary">
+                    Ver Menú <i class="fas fa-arrow-right"></i>
+                </a>
+                <a href="pedidos.html" class="btn btn-secondary">
+                    Ordenar Ahora
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experiencia Section -->
+    <section class="experiencia">
+        <div class="container">
+            <h2 class="section-title">Una Experiencia Única</h2>
+            <p class="section-subtitle">Descubre el equilibrio perfecto entre tradición e innovación culinaria</p>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3>Ingredientes Frescos</h3>
+                    <p>Seleccionamos cuidadosamente los mejores ingredientes del mercado local</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-user-chef"></i>
+                    </div>
+                    <h3>Chefs Expertos</h3>
+                    <p>Nuestro equipo culinario combina técnica y pasión en cada plato</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3>Ambiente Acogedor</h3>
+                    <p>Un espacio diseñado para crear momentos memorables</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menú Section -->
+    <section class="menu-section" id="menu">
+        <div class="container">
+            <h2 class="section-title">Nuestro Menú</h2>
+            <p class="section-subtitle">Descubre los sabores que tenemos para ti</p>
+            
+            <!-- Categorías -->
+            <div class="menu-categories">
+                <button class="category-btn active" data-category="entradas">
+                    <i class="fas fa-bread-slice"></i> Entradas
+                </button>
+                <button class="category-btn" data-category="principales">
+                    <i class="fas fa-drumstick-bite"></i> Platos Principales
+                </button>
+                <button class="category-btn" data-category="postres">
+                    <i class="fas fa-ice-cream"></i> Postres
+                </button>
+                <button class="category-btn" data-category="bebidas">
+                    <i class="fas fa-wine-glass"></i> Bebidas
+                </button>
+            </div>
+
+            <!-- Productos -->
+            <div class="menu-grid" id="menuGrid">
+                <!-- Entradas -->
+                <div class="menu-item" data-category="entradas">
+                    <div class="menu-item-image">
+                        <img src="https://images.unsplash.com/photo-1572695157366-5e585ab2b69f?w=400" alt="Bruschetta Clásica">
+                    </div>
+                    <div class="menu-item-content">
+                        <h3>Bruschetta Clásica</h3>
+                        <p>Pan tostado con tomate fresco, albahaca y aceite de oliva</p>
+                        <div class="menu-item-footer">
+                            <span class="price">$8.99</span>
+                            <button class="btn-add" onclick="addToCart('Bruschetta Clásica', 8.99, 'Pan tostado con tomate fresco')">
+                                <i class="fas fa-plus"></i> Agregar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item" data-category="entradas">
+                    <div class="menu-item-image">
+                        <img src="https://images.unsplash.com/photo-1551248429-40975aa4de74?w=400" alt="Carpaccio de Res">
+                    </div>
+                    <div class="menu-item-content">
+                        <h3>Carpaccio de Res</h3>
+                        <p>Finas láminas de carne con queso parmesano y rúcula</p>
+                        <div class="menu-item-footer">
+                            <span class="price">$12.99</span>
+                            <button class="btn-add" onclick="addToCart('Carpaccio de Res', 12.99, 'Finas láminas de carne')">
+                                <i class="fas fa-plus"></i> Agregar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item" data-category="entradas">
+                    <div class="menu-item-image">
+                        <img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=400" alt="Camarones al Ajillo">
+                    </div>
+                    <div class="menu-item-content">
+                        <h3>Camarones al Ajillo</h3>
+                        <p>Camarones frescos salteados en mantequilla, ajo y especias</p>
+                        <div class="menu-item-footer">
+                            <span class="price">$14.99</span>
+                            <button class="btn-add" onclick="addToCart('Camarones al Ajillo', 14.99, 'Camarones frescos salteados')">
+                                <i class="fas fa-plus"></i> Agregar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Platos Principales -->
+                <div class="menu-item" data-category="principales" style="display: none;">
+                    <div class="menu-item-image">
+                        <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=400" alt="Filete a la Parrilla">
+                    </div>
+                    <div class="menu-item-content">
+                        <h3>Filete a la Parrilla</h3>
+                        <p>Jugoso filete de res acompañado de vegetales asados y papas</p>
+                        <div class="menu-item-footer">
+                            <span class="price">$28.99</span>
+                            <button class="btn-add" onclick="addToCart('Filete a la Parrilla', 28.99, 'Jugoso filete de res')">
+                                <i class="fas fa-plus"></i> Agregar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item" data-category="principales" style="display: none;">
+                    <div class="menu-item-image">
+                        <img src="https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?w=400" alt="Salmón Fresco">
+                    </div>
+                    <div class="menu-item-content">
+                        <h3>Salmón Fresco</h3>
+                        <p>Salmón a la plancha con salsa de limón y hierbas aromáticas</p>
+                        <div class="menu-item-footer">
+                            <span class="price">$24.99</span>
+                            <button class="btn-add" onclick="addToCart('Salmón Fresco', 24.99, 'Salmón a la plancha')">
+                                <i class="fas fa-plus"></i> Agregar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item" data-category="principales" style="display: none;">
+                    <div class="menu-item-image">
+                        <img src="https://images.unsplash.com/photo-1612874742237-6526221588e3?w=400" alt="Pasta Carbonara">
+                    </div>
+                    <div class="menu-item-content">
+                        <h3>Pasta Carbonara</h3>
+                        <p>Pasta cremosa con tocino, huevo y queso parmesano</p>
+                        <div class="menu-item-footer">
+                            <span class="price">$18.99</span>
+                            <button class="btn-add" onclick="addToCart('Pasta Carbonara', 18.99, 'Pasta cremosa con tocino')">
+                                <i class="fas fa-plus"></i> Agregar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Postres -->
+                <div class="menu-item" data-category="postres" style="display: none;">
+                    <div class="menu-item-image">
+                        <img src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=400" alt="Tiramisú">
+                    </div>
+                    <div class="menu-item-content">
+                        <h3>Tiramisú</h3>
+                        <p>Clásico postre italiano con café y mascarpone</p>
+                        <div class="menu-item-footer">
+                            <span class="price">$7.99</span>
+                            <button class="btn-add" onclick="addToCart('Tiramisú', 7.99, 'Postre italiano con café')">
+                                <i class="fas fa-plus"></i> Agregar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item" data-category="postres" style="display: none;">
+                    <div class="menu-item-image">
+                        <img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?w=400" alt="Cheesecake">
+                    </div>
+                    <div class="menu-item-content">
+                        <h3>Cheesecake</h3>
+                        <p>Tarta de queso con salsa de frutos rojos</p>
+                        <div class="menu-item-footer">
+                            <span class="price">$8.99</span>
+                            <button class="btn-add" onclick="addToCart('Cheesecake', 8.99, 'Tarta de queso')">
+                                <i class="fas fa-plus"></i> Agregar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item" data-category="postres" style="display: none;">
+                    <div class="menu-item-image">
+                        <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?w=400" alt="Chocolate Lava">
+                    </div>
+                    <div class="menu-item-content">
+                        <h3>Chocolate Lava</h3>
+                        <p>Bizcocho de chocolate con centro fundido</p>
+                        <div class="menu-item-footer">
+                            <span class="price">$9.99</span>
+                            <button class="btn-add" onclick="addToCart('Chocolate Lava', 9.99, 'Bizcocho de chocolate')">
+                                <i class="fas fa-plus"></i> Agregar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bebidas -->
+                <div class="menu-item" data-category="bebidas" style="display: none;">
+                    <div class="menu-item-image">
+                        <img src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?w=400" alt="Limonada Natural">
+                    </div>
+                    <div class="menu-item-content">
+                        <h3>Limonada Natural</h3>
+                        <p>Refrescante limonada con hierbabuena</p>
+                        <div class="menu-item-footer">
+                            <span class="price">$4.99</span>
+                            <button class="btn-add" onclick="addToCart('Limonada Natural', 4.99, 'Limonada con hierbabuena')">
+                                <i class="fas fa-plus"></i> Agregar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item" data-category="bebidas" style="display: none;">
+                    <div class="menu-item-image">
+                        <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?w=400" alt="Vino Tinto">
+                    </div>
+                    <div class="menu-item-content">
+                        <h3>Vino Tinto</h3>
+                        <p>Copa de vino tinto de la casa</p>
+                        <div class="menu-item-footer">
+                            <span class="price">$8.99</span>
+                            <button class="btn-add" onclick="addToCart('Vino Tinto', 8.99, 'Copa de vino tinto')">
+                                <i class="fas fa-plus"></i> Agregar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item" data-category="bebidas" style="display: none;">
+                    <div class="menu-item-image">
+                        <img src="https://images.unsplash.com/photo-1625772299848-391b6a87d7b3?w=400" alt="Café Espresso">
+                    </div>
+                    <div class="menu-item-content">
+                        <h3>Café Espresso</h3>
+                        <p>Café espresso italiano tradicional</p>
+                        <div class="menu-item-footer">
+                            <span class="price">$3.99</span>
+                            <button class="btn-add" onclick="addToCart('Café Espresso', 3.99, 'Café espresso italiano')">
+                                <i class="fas fa-plus"></i> Agregar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>¿Listo para disfrutar?</h2>
+            <p>Explora nuestro menú y descubre los sabores que te esperan</p>
+            <a href="#menu" class="btn btn-white">
+                Explorar Menú <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h3>EL RINCÓN GOURMET</h3>
+                    <p>Sabor que se disfruta en cada rincón</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Enlaces Rápidos</h4>
+                    <a href="index.html">Inicio</a>
+                    <a href="#menu">Menú</a>
+                    <a href="nosotros.html">Nosotros</a>
+                    <a href="contacto.html">Contacto</a>
+                </div>
+                <div class="footer-contact">
+                    <h4>Contacto</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> Calle Principal #123, Villa Mella</p>
+                    <p><i class="fas fa-phone"></i> (809) 555-1234</p>
+                    <p><i class="fas fa-envelope"></i> info@elrincongourmet.com</p>
+                </div>
+                <div class="footer-hours">
+                    <h4>Horario</h4>
+                    <p>Lun - Jue: 11:00 AM - 10:00 PM</p>
+                    <p>Vie - Sáb: 11:00 AM - 11:00 PM</p>
+                    <p>Domingo: 12:00 PM - 9:00 PM</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 El Rincón Gourmet. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
